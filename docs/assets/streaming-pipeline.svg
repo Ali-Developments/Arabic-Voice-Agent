@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" width="1100" height="310">
+  <rect width="1100" height="310" rx="16" fill="#090a12"/>
+  <text x="550" y="36" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="18" font-weight="700">Interleaved Pipeline Streaming (Utterance/Sentence-Level VoiceTut Synthesis)</text>
+
+  <g font-family="Inter, sans-serif" font-size="12">
+    <text x="35" y="95" fill="#94a3b8" font-weight="700">LLM Stream</text>
+    <rect x="160" y="72" width="210" height="36" rx="8" fill="#1e1b4b" stroke="#8b5cf6"/>
+    <text x="265" y="95" text-anchor="middle" fill="#e2e8f0">Sentence 1 Tokens (~0.3s)</text>
+    <rect x="380" y="72" width="260" height="36" rx="8" fill="#1e1b4b" stroke="#8b5cf6"/>
+    <text x="510" y="95" text-anchor="middle" fill="#e2e8f0">Sentence 2 Tokens (Overlapped)</text>
+
+    <text x="35" y="158" fill="#94a3b8" font-weight="700">VoiceTut GPU</text>
+    <rect x="370" y="135" width="270" height="36" rx="8" fill="#102533" stroke="#22d3ee"/>
+    <text x="505" y="158" text-anchor="middle" fill="#22d3ee">Synthesize Sentence 1 (32-step)</text>
+    <rect x="650" y="135" width="270" height="36" rx="8" fill="#102533" stroke="#22d3ee"/>
+    <text x="785" y="158" text-anchor="middle" fill="#22d3ee">Synthesize Sentence 2 (32-step)</text>
+
+    <text x="35" y="221" fill="#94a3b8" font-weight="700">LiveKit Audio</text>
+    <rect x="640" y="198" width="240" height="36" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="760" y="221" text-anchor="middle" fill="#a7f3d0">Play Sentence 1 (24 kHz PCM)</text>
+    <rect x="890" y="198" width="180" height="36" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="980" y="221" text-anchor="middle" fill="#a7f3d0">Play Sentence 2</text>
+  </g>
+
+  <text x="550" y="276" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Note: VoiceTut synthesizes complete natural sentences (no native token-level audio streaming); StreamAdapter overlaps LLM generation with GPU synthesis.</text>
+</svg>
+

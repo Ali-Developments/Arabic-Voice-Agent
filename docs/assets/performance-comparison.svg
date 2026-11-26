@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="barBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="barP1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="barExp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="barFinal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="460" rx="14" fill="url(#bg)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">End-to-First-Audio Latency Evolution</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Comparison of historical baselines vs. the final quality-restored 32-step VoiceTut Egyptian Tashkeel pipeline (RTX 4060 Laptop, 8 GB VRAM)</text>
+
+  <!-- Gridlines (0s to 8s, scale: 62px per second, x0=310) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="310" y1="95" x2="310" y2="335"/>
+    <line x1="434" y1="95" x2="434" y2="335"/>
+    <line x1="558" y1="95" x2="558" y2="335"/>
+    <line x1="682" y1="95" x2="682" y2="335"/>
+    <line x1="806" y1="95" x2="806" y2="335"/>
+  </g>
+  <g fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">
+    <text x="310" y="355">0s</text>
+    <text x="434" y="355">2s</text>
+    <text x="558" y="355">4s</text>
+    <text x="682" y="355">6s</text>
+    <text x="806" y="355">8s</text>
+  </g>
+
+  <!-- Bar 1: Initial Baseline (7.781s mean) -> 7.781 * 62 = 482.4 -->
+  <text x="36" y="128" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Initial Baseline (Historical)</text>
+  <text x="36" y="144" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Unoptimized subprocess + full-turn synthesis</text>
+  <rect x="310" y="112" width="482" height="32" rx="6" fill="url(#barBase)"/>
+  <text x="802" y="133" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">7.781s mean</text>
+
+  <!-- Bar 2: Phase 1 (5.954s mean, 4.477s p50) -> 5.954 * 62 = 369.1 -->
+  <text x="36" y="186" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Phase 1 Refactor (Historical)</text>
+  <text x="36" y="202" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Persistent worker + cached prompt + LLMAdapter</text>
+  <rect x="310" y="170" width="369" height="32" rx="6" fill="url(#barP1)"/>
+  <text x="689" y="191" fill="#fde047" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">5.954s mean (4.477s p50)</text>
+
+  <!-- Bar 3: Phase 2 Experimental (2.735s mean, 2.465s p50) -> 2.735 * 62 = 169.6 -->
+  <text x="36" y="244" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Phase 2 Experimental (Not Retained)</text>
+  <text x="36" y="260" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">24-step + comma split (degraded Egyptian prosody)</text>
+  <rect x="310" y="228" width="170" height="32" rx="6" fill="url(#barExp)"/>
+  <text x="490" y="249" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">2.735s mean (2.465s p50)</text>
+
+  <!-- Bar 4: Final Restored Config (2.937s mean, 2.781s p50) -> 2.937 * 62 = 182.1 -->
+  <text x="36" y="302" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Final Production Config (32-step)</text>
+  <text x="36" y="318" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11">Cached VoiceClonePrompt + sentence-only (min 24)</text>
+  <rect x="310" y="286" width="182" height="32" rx="6" fill="url(#barFinal)"/>
+  <text x="502" y="307" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2.937s mean (2.781s p50)</text>
+
+  <!-- Footer Summary Box -->
+  <rect x="36" y="376" width="848" height="62" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="56" y="401" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Final 5-Turn Standalone Benchmark Breakdown (num_step=32, speaker=Abdelrahman, 24 kHz mono):</text>
+  <text x="56" y="423" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">STT (whisper-large-v3-turbo): 0.631s p50  |  LLM TTFT (gpt-oss-20b): 0.427s p50  |  Self-Test TTS: 2.235s (RTF 0.457, 2197.1 MB VRAM)  |  E2E: 2.282s min</text>
+</svg>

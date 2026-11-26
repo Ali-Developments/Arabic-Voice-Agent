@@ -1,0 +1,42 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Model Weights, Checkpoints & Caches
+models/*/weights/
+models/*/.venv/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.pkl
+
+# Logs, Traces & Personal Audio
+logs/
+*.log
+*.jsonl
+*.wav
+!docs/assets/*.wav
+*.mp3
+*.webm
+
+# Secrets & Local Env
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

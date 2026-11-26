@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="300" rx="16" fill="#090a12"/>
+  <text x="550" y="36" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="18" font-weight="700">Conversation Turn Lifecycle &amp; Barge-In Cancellation</text>
+
+  <g font-family="Inter, sans-serif" text-anchor="middle" font-size="12">
+    <rect x="30" y="75" width="135" height="64" rx="10" fill="#14182b" stroke="#38bdf8"/>
+    <text x="97" y="103" fill="#f8fafc" font-weight="700">1. User Speech</text>
+    <text x="97" y="122" fill="#94a3b8">Silero VAD + 0.85s</text>
+
+    <rect x="195" y="75" width="135" height="64" rx="10" fill="#14182b" stroke="#8b5cf6"/>
+    <text x="262" y="103" fill="#f8fafc" font-weight="700">2. Groq STT</text>
+    <text x="262" y="122" fill="#94a3b8">Final Transcript</text>
+
+    <rect x="360" y="75" width="145" height="64" rx="10" fill="#14182b" stroke="#8b5cf6"/>
+    <text x="432" y="103" fill="#f8fafc" font-weight="700">3. ChatContext</text>
+    <text x="432" y="122" fill="#94a3b8">Commit User Turn</text>
+
+    <rect x="535" y="75" width="145" height="64" rx="10" fill="#14182b" stroke="#8b5cf6"/>
+    <text x="607" y="103" fill="#f8fafc" font-weight="700">4. LangGraph LLM</text>
+    <text x="607" y="122" fill="#94a3b8">Stream Masri Text</text>
+
+    <rect x="710" y="75" width="165" height="64" rx="10" fill="#102533" stroke="#22d3ee"/>
+    <text x="792" y="103" fill="#22d3ee" font-weight="700">5. VoiceTut GPU</text>
+    <text x="792" y="122" fill="#94a3b8">32-Step 24kHz PCM</text>
+
+    <rect x="905" y="75" width="165" height="64" rx="10" fill="#102533" stroke="#22d3ee"/>
+    <text x="987" y="103" fill="#f8fafc" font-weight="700">6. LiveKit Playout</text>
+    <text x="987" y="122" fill="#94a3b8">Update Spoken State</text>
+  </g>
+
+  <g stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="165" y1="107" x2="192" y2="107"/>
+    <line x1="330" y1="107" x2="357" y2="107"/>
+    <line x1="505" y1="107" x2="532" y2="107"/>
+    <line x1="680" y1="107" x2="707" y2="107"/>
+    <line x1="875" y1="107" x2="902" y2="107"/>
+  </g>
+
+  <!-- Interruption path -->
+  <rect x="260" y="195" width="580" height="68" rx="12" fill="#22111d" stroke="#f43f5e"/>
+  <text x="550" y="224" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="13" font-weight="700">Barge-In / Interruption Path (min_interruption_duration = 0.5s)</text>
+  <text x="550" y="246" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">Increment generation_id -&gt; Cancel active TTS stream -&gt; Reject stale GPU audio -&gt; Truncate ChatContext -&gt; Start new turn</text>
+</svg>
+
